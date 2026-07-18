@@ -10,10 +10,19 @@ export default defineConfig({
     target: 'esnext',
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
-          gsap: ['gsap'],
-          animation: ['lenis', 'framer-motion'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('three') || id.includes('@react-three')) {
+              return 'three'
+            }
+            if (id.includes('gsap')) {
+              return 'gsap'
+            }
+            if (id.includes('lenis') || id.includes('framer-motion')) {
+              return 'animation'
+            }
+            return 'vendor'
+          }
         }
       }
     }
