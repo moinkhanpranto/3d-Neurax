@@ -1,0 +1,96 @@
+.mission {
+  position: relative;
+  min-height: 100vh;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.mission-canvas {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.mission-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mission-inner {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 120px 0;
+}
+
+.mission-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mission-body {
+  max-width: 480px;
+}
+
+.mission-line {
+  display: block;
+  will-change: transform;
+}
+
+/* Stats grid */
+.mission-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mission-stat {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mission-stat-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mission-stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .mission-inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .mission-canvas {
+    width: 80%;
+    right: 10%;
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission-stats { grid-template-columns: 1fr 1fr; }
+  .mission-canvas { display: none; }
+}

@@ -1,0 +1,88 @@
+.experience-3d {
+  position: relative;
+  min-height: 100vh;
+  background: #020202;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.exp-overlay {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.exp-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.exp-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.exp-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.exp-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  padding: 40px;
+  background: rgba(5, 5, 5, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  max-width: 600px;
+}
+
+.exp-title {
+  text-align: center;
+}
+
+/* Corner decorations */
+.exp-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.exp-corner::before,
+.exp-corner::after {
+  content: '';
+  position: absolute;
+  background: rgba(56, 253, 248, 0.4);
+}
+
+.exp-corner::before { width: 100%; height: 1px; top: 0; }
+.exp-corner::after { width: 1px; height: 100%; left: 0; }
+
+.exp-corner-tl { top: 40px; left: 40px; }
+.exp-corner-tr { top: 40px; right: 40px; transform: scaleX(-1); }
+.exp-corner-bl { bottom: 40px; left: 40px; transform: scaleY(-1); }
+.exp-corner-br { bottom: 40px; right: 40px; transform: scale(-1); }
+
+@media (max-width: 768px) {
+  .exp-content { margin: 20px; padding: 30px 24px; }
+}
