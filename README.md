@@ -1,16 +1,26 @@
-# React + Vite
+# NEURAX
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A 3D landing page concept for a fictional AI operating system.
 
-Currently, two official plugins are available:
+**[Open the live page](https://3d-neurax.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I made this to explore how 3D and scroll motion can introduce an abstract product. NEURAX is not a real company, and the testimonials and performance figures on the page are placeholder content.
 
-## React Compiler
+## What's inside
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- A particle sphere, energy rings and a wireframe landscape in Three.js
+- Scroll-based sections: mission, AI core, technology, timeline and demo
+- A custom cursor and loading screen
 
-## Expanding the Oxlint configuration
+## Built with
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+React, Vite, Three.js (React Three Fiber and Drei), GSAP, Framer Motion and Lenis.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Designed by [Md Moin Khan Pranto](https://github.com/moinkhanpranto).
